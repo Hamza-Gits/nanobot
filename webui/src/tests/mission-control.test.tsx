@@ -126,6 +126,15 @@ describe("MissionControlView & WorkspaceTopBar", () => {
       {...overrides} />;
   }
 
+  it.each([false, true])("opens agents from the main menu (mobile=%s)", async mobile => {
+    const user = userEvent.setup();
+    const onOpenAgents = vi.fn();
+    render(topBar({ mobile, onOpenAgents }));
+    await user.click(screen.getByTestId("topbar-global-menu"));
+    await user.click(screen.getByRole("menuitem", { name: "Agents" }));
+    expect(onOpenAgents).toHaveBeenCalledOnce();
+  });
+
   it("warms thread shell on navigation intent, surfaces attention cards and stale archive, and scopes Archived by project", async () => {
     const props = missionProps();
     const user = userEvent.setup();
